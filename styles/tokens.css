@@ -1,0 +1,60 @@
+:root {
+  /* Core palette — from the Stitch prototype ("Rang-Biranga Wellness") */
+  --color-background: #FAF6EA;
+  --color-primary: #4C6455;
+  --color-primary-dark: #273E31;
+  --color-secondary: #8FA998;
+  --color-primary-tint: #CEE9D6;
+  --color-accent: #2F6B4F; /* coral CTA */
+  --color-accent-hover: #245640;
+  --color-accent-text: #2F6B4F; /* coral dark enough for text */
+  --color-surface: #F3EDDA;
+  --color-surface-elevated: #FFFFFF;
+  --color-text: #1C1C18;
+  --color-text-muted: #424844;
+  --color-outline: #C2C8C2;
+
+  /* Multi-colour service accents */
+  --color-moss: #52734D;
+  --color-marigold: #E8A33D;
+  --color-marigold-text: #B87B1E;
+  --color-violet: #9B5DE5;
+  --color-violet-text: #7C3AED;
+  --color-sky: #3E7CB1;
+  --color-teal: #2FA88A;
+  --color-rust: #B2502E;
+
+  /* Structural hairline & rings */
+  --color-border: rgba(28, 28, 24, 0.12);
+  --color-border-strong: rgba(28, 28, 24, 0.24);
+  --color-ring-focus: #2F6B4F;
+
+  /* Soft ambient shadow used on cards */
+  --shadow-ambient: 0 10px 30px -4px rgba(58, 58, 53, 0.06);
+  --shadow-ambient-hover: 0 16px 36px -4px rgba(58, 58, 53, 0.1);
+
+  /* Hairline isometric diagram palette */
+  --hairline-plate: #FAF6EA;
+  --hairline-hi: #2F6B4F;
+  --hairline-edge: #1C1C18;
+  --hairline-mid: #4C6455;
+  --hairline-lo: #8FA998;
+  --hairline-stroke: 1.15;
+
+  /* Hero video overlay (deep moss, fades to the right) */
+  --hero-overlay: linear-gradient(
+    100deg,
+    rgba(39, 62, 49, 0.82) 0%,
+    rgba(39, 62, 49, 0.6) 55%,
+    rgba(76, 100, 85, 0.35) 100%
+  );
+
+  /* Typography & layout */
+  --measure-body: 68ch;
+  --radius-card: 0.75rem;
+  --radius-pill: 9999px;
+
+  /* Motion timings */
+  --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-reveal: 420ms;
+}

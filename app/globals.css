@@ -1,26 +1,196 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-background);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-foreground: var(--color-text);
+  --color-muted: var(--color-text-muted);
+
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+/* Visible keyboard focus across all interactive elements */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Breathing circles — cyclical hero motion */
+@keyframes hero-breathe-outer {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 0.5;
+  }
+}
+
+@keyframes hero-breathe-inner {
+  0%,
+  100% {
+    transform: scale(1.04);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(0.95);
+    opacity: 0.28;
+  }
+}
+
+/* Gentle floating drift for expertise cloud */
+@keyframes tag-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0);
+  }
+}
+
+@keyframes tag-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5px, 5px, 0);
+  }
+}
+
+@keyframes tag-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, 6px, 0);
+  }
+}
+
+/* Floating WhatsApp soft pulse ring */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-hero-breathe-outer {
+  animation: hero-breathe-outer 3.8s var(--ease-calm) infinite;
+}
+
+.animate-hero-breathe-inner {
+  animation: hero-breathe-inner 3.2s var(--ease-calm) infinite;
+}
+
+.animate-tag-a {
+  animation: tag-drift-a 5.4s ease-in-out infinite;
+}
+
+.animate-tag-b {
+  animation: tag-drift-b 6.2s ease-in-out infinite;
+}
+
+.animate-tag-c {
+  animation: tag-drift-c 5.8s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hairline wrapper sizing & theme integration */
+.hairline-stage {
+  --hairline-plate: #FAF6EA;
+  --hairline-hi: #2F6B4F;
+  --hairline-edge: #1C1C18;
+  --hairline-mid: #4C6455;
+  --hairline-lo: #8FA998;
+  --hairline-stroke: 1.15;
+}
+
+/* Reduced motion: disable looping & non-essential transforms */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-breathe-outer,
+  .animate-hero-breathe-inner,
+  .animate-tag-a,
+  .animate-tag-b,
+  .animate-tag-c,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* Slowly turning dashed ring behind cycle diagrams */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cycle-ring {
+  transform-origin: 50px 50px;
+  animation: ring-spin 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cycle-ring {
+    animation: none;
+  }
 }
