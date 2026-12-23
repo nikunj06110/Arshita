@@ -7,7 +7,7 @@ import { FlowSteps, Photo, SectionHeading } from "@/components/ui/Visuals";
 
 export const metadata: Metadata = {
   title: "About Us | Mental Health Matters",
-  description: "Meet the founder and team at Mental Health Matters, RCI-registered clinical psychologists in Gurugram.",
+  description: "Meet the founder and team at Mental Health Matters, RCI-licensed psychologists in Gurugram.",
 };
 
 export default function AboutPage() {
@@ -54,9 +54,22 @@ export default function AboutPage() {
             {TEAM.map((m) => (
               <li
                 key={m.id}
-                className={`rounded-2xl p-5 text-center border ${"open" in m ? "border-dashed border-[#F2B134] bg-[#FAF6EA]" : "border-[#1C1C18]/10 bg-white"}`}
+                className={`rounded-2xl p-5 text-center border ${m.open ? "border-dashed border-[#F2B134] bg-[#FAF6EA]" : "border-[#1C1C18]/10 bg-white"}`}
               >
-                <Photo src={m.photo} alt={m.name} circle label="" className="mx-auto w-32 h-32 ring-4 ring-[#DCEBDD]" />
+                {m.video ? (
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={m.photo ?? undefined}
+                    aria-label={`${m.name}, introduction video`}
+                    className="mx-auto w-full aspect-[4/5] rounded-2xl object-cover bg-[#DCEBDD]"
+                  >
+                    <source src={m.video} />
+                  </video>
+                ) : (
+                  <Photo src={m.photo} alt={m.name} circle label="" className="mx-auto w-32 h-32 ring-4 ring-[#DCEBDD]" />
+                )}
                 <p className="mt-3 font-display font-bold text-lg text-[#1C1C18]">{m.name}</p>
                 <p className="text-sm font-semibold text-[#2F6B4F]">{m.role}</p>
                 <p className="text-xs text-[#424844] mt-0.5">{m.meta}</p>

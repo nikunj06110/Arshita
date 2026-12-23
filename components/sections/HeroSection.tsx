@@ -79,7 +79,7 @@ export function HeroSection() {
                 <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-[#FAF6EA]">
                   <Image
                     src="/images/hero-founder.jpg"
-                    alt={`${SITE_INFO.founderName}, RCI-licensed Clinical Psychologist`}
+                    alt={`${SITE_INFO.founderName}, RCI-licensed Psychologist`}
                     fill
                     priority
                     sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 304px"

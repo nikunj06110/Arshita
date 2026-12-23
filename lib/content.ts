@@ -53,7 +53,7 @@ export interface PolicyLink {
 export const SITE_INFO = {
   brandName: "Mental Health Matters",
   founderName: "Dr. Mansi Sharma",
-  credentialBadge: "RCI-Licensed Clinical Psychology Practice",
+  credentialBadge: "RCI-Licensed Psychologists",
   phoneDisplay: "+91 98990 80454",
   phoneHref: "tel:+919899080454",
   whatsappNumber: "919899080454",
@@ -73,7 +73,7 @@ export const SITE_INFO = {
 export const HERO_CONTENT = {
   headline: "Care That Understands. Support That Empowers.",
   subtext:
-    "Compassionate, RCI-registered clinical psychologists in Gurugram and online.",
+    "Compassionate, RCI-licensed psychologists in Gurugram and online.",
   primaryCta: "Book a Session",
   secondaryCta: "Our Services",
 };

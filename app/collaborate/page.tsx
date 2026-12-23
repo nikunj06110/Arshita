@@ -52,15 +52,15 @@ export default function CollaboratePage() {
         </div>
       </section>
 
-      <section className="bg-[#1F4A38] text-white py-10 sm:py-14">
+      <section className="bg-[#DCEBDD] py-10 sm:py-14">
         <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl !text-white">Let&apos;s create something meaningful together.</h2>
-          <p className="mt-3 text-[#DCEBDD]">A school, college, organisation, healthcare institution or community group? We would love to explore how we can work together.</p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl">Let&apos;s create something meaningful together.</h2>
+          <p className="mt-3 text-[#424844]">A school, college, organisation, healthcare institution or community group? We would love to explore how we can work together.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href={`mailto:${SITE_INFO.email}?subject=Partnership%20enquiry`} className="inline-flex items-center gap-2 rounded-full bg-[#F2B134] text-[#1C1C18] font-bold px-6 py-3 text-sm hover:bg-[#E5A424]">
+            <a href={`mailto:${SITE_INFO.email}?subject=Partnership%20enquiry`} className="inline-flex items-center gap-2 rounded-full bg-[#2F6B4F] text-white font-bold px-6 py-3 text-sm hover:bg-[#245640]">
               <Mail className="w-4 h-4" aria-hidden="true" /> Partner With Us
             </a>
-            <Link href="/contact" className="inline-flex items-center rounded-full bg-[#FAF6EA] text-[#1F4A38] font-bold px-6 py-3 text-sm hover:bg-white">
+            <Link href="/contact" className="inline-flex items-center rounded-full bg-white border border-[#2F6B4F]/40 text-[#1F4A38] font-bold px-6 py-3 text-sm hover:bg-[#FAF6EA]">
               Get in Touch
             </Link>
           </div>

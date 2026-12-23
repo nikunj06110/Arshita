@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
+import { useReducedMotionPref } from "@/components/ui/LenisProvider";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { SERVICES } from "@/lib/content";
 import { SITE_INFO } from "@/lib/content";
@@ -72,7 +74,7 @@ export function Logo({ light = false }: { light?: boolean }) {
           Mental Health Matters
         </span>
         <span className={`block mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-[#DCEBDD]" : "text-[#2F6B4F]"}`}>
-          Clinical Psychology
+          RCI Licensed Psychologists
         </span>
       </span>
     </span>
@@ -83,6 +85,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
   const pathname = usePathname();
+  const reduced = useReducedMotionPref();
   const isActive = (item: NavItem) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("#")[0]) ||
     !!item.children?.some((c) => pathname.startsWith(c.href.split("#")[0]));
@@ -97,12 +100,21 @@ export function SiteHeader() {
         <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
-            const cls = `inline-flex items-center gap-1 px-2.5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
-              active ? "text-[#1F4A38] bg-[#DCEBDD]" : "text-[#424844] hover:text-[#1F4A38] hover:bg-[#DCEBDD]/60"
+            const cls = `relative isolate inline-flex items-center gap-1 px-2.5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
+              active ? "text-[#1F4A38]" : "text-[#424844] hover:text-[#1F4A38] hover:bg-[#DCEBDD]/60"
             }`;
+            const pill = active && (
+              <motion.span
+                layoutId="nav-pill"
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 rounded-full bg-[#DCEBDD]"
+                transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+              />
+            );
             if (!item.children) {
               return (
                 <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={cls}>
+                  {pill}
                   {item.label}
                 </Link>
               );
@@ -110,6 +122,7 @@ export function SiteHeader() {
             return (
               <div key={item.label} className="relative group">
                 <Link href={item.href} className={cls}>
+                  {pill}
                   {item.label}
                   <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
                 </Link>

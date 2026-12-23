@@ -391,7 +391,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
             />
             <div>
               <p className="font-display font-bold text-lg text-[#1C1C18]">{SITE_INFO.founderName}</p>
-              <p className="text-sm text-[#424844]">RCI-Licensed Clinical Psychologist</p>
+              <p className="text-sm text-[#424844]">RCI-Licensed Psychologist</p>
             </div>
           </div>
 

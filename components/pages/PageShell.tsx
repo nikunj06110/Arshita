@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { SiteHeader } from "@/components/sections/SiteHeader";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { WhatsAppGlyph } from "@/components/sections/SiteHeader";
 import { Flower, Sparkle, Squiggle } from "@/components/ui/Doodles";
@@ -10,7 +9,6 @@ import { SITE_INFO } from "@/lib/content";
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#FAF6EA] text-[#1C1C18]">
-      <SiteHeader />
       <main>{children}</main>
       <FooterSection />
     </div>
@@ -40,17 +38,17 @@ export function CtaBand({
   text?: string;
 }) {
   return (
-    <section className="bg-[#1F4A38] text-white py-8 sm:py-10">
+    <section className="bg-[#DCEBDD] text-[#1C1C18] py-8 sm:py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h2 className="font-display font-bold text-xl sm:text-2xl !text-white">{title}</h2>
-          <p className="mt-1 text-[#DCEBDD]">{text}</p>
+          <h2 className="font-display font-bold text-xl sm:text-2xl">{title}</h2>
+          <p className="mt-1 text-[#424844]">{text}</p>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <a href={SITE_INFO.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white font-semibold px-5 py-3 text-sm hover:brightness-95">
             <WhatsAppGlyph className="w-5 h-5" /> WhatsApp
           </a>
-          <Link href="/book" className="inline-flex items-center rounded-full bg-[#FAF6EA] text-[#1F4A38] font-semibold px-5 py-3 text-sm hover:bg-white">
+          <Link href="/book" className="inline-flex items-center rounded-full bg-[#2F6B4F] text-white font-semibold px-5 py-3 text-sm hover:bg-[#245640]">
             Book a Session
           </Link>
         </div>

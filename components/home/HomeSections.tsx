@@ -64,7 +64,7 @@ export function AboutSnippet() {
             A safe space to understand yourself
           </h2>
           <p className="mt-3 text-[#424844] text-base sm:text-lg max-w-[52ch] mx-auto md:mx-0">
-            A clinical psychology practice in Gurugram, with care in person and online.
+            A psychology practice in Gurugram, with care in person and online.
           </p>
           <div className="mt-5">
             <ActionButton asChild variant="primary" className="px-6 py-3 text-sm">
@@ -90,7 +90,7 @@ export function TeamPreview() {
                 alt={m.name}
                 circle
                 label=""
-                className={`mx-auto w-20 h-20 sm:w-36 sm:h-36 ring-4 ${"open" in m ? "ring-dashed ring-[#F2B134]/60" : "ring-[#DCEBDD]"}`}
+                className={`mx-auto w-20 h-20 sm:w-36 sm:h-36 ring-4 ${m.open ? "ring-dashed ring-[#F2B134]/60" : "ring-[#DCEBDD]"}`}
               />
               <p className="mt-3 font-display font-bold text-[0.8rem] sm:text-lg leading-tight text-[#1C1C18]">{m.name}</p>
               <p className="text-[0.68rem] sm:text-sm text-[#2F6B4F] font-semibold leading-tight mt-0.5">{m.role}</p>
@@ -158,7 +158,7 @@ export function AssessmentsPreview() {
 // Slim contact strip (replaces the large "next step" block).
 export function ConnectStrip() {
   return (
-    <section className="bg-[#1F4A38] text-white">
+    <section className="bg-[#DCEBDD] text-[#1C1C18]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="font-display font-bold text-lg sm:text-xl text-center sm:text-left">Have a question? Message us.</p>
         <div className="flex items-center gap-3">
@@ -170,7 +170,7 @@ export function ConnectStrip() {
           >
             <WhatsAppGlyph className="w-5 h-5" /> WhatsApp
           </a>
-          <Link href="/book" className="inline-flex items-center rounded-full bg-[#FAF6EA] text-[#1F4A38] font-semibold px-5 py-2.5 text-sm hover:bg-white">
+          <Link href="/book" className="inline-flex items-center rounded-full bg-[#2F6B4F] text-white font-semibold px-5 py-2.5 text-sm hover:bg-[#245640]">
             Book a Session
           </Link>
         </div>

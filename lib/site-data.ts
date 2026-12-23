@@ -54,9 +54,9 @@ export const USPS: Pillar[] = [
   {
     id: "rci",
     title: "RCI-Registered",
-    short: "Registered clinical psychologists",
+    short: "RCI-licensed psychologists",
     detail:
-      "Our team is made up of RCI-registered clinical psychologists, creating a safe, respectful space where care is ethical and responsible.",
+      "Our team is made up of RCI-licensed psychologists, creating a safe, respectful space where care is ethical and responsible.",
     icon: "shield-check",
     color: DOODLE_COLORS.sky,
   },
@@ -104,13 +104,25 @@ export const CONCERNS = [
 ] as const;
 
 // ── Team ─────────────────────────────────────────────────────────────
-export const TEAM = [
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  meta: string;
+  photo: string | null;
+  /** Mini intro video, e.g. "/videos/mansi-intro.mp4". Leave null until supplied. */
+  video: string | null;
+  open?: boolean;
+}
+
+export const TEAM: TeamMember[] = [
   {
     id: "mansi",
     name: "Dr. Mansi Sharma",
     role: "Founder & Chief Psychologist",
     meta: "RCI Licensed · 12+ years of experience",
     photo: "/images/about-founder.jpg",
+    video: null,
   },
   {
     id: "arshita",
@@ -118,6 +130,7 @@ export const TEAM = [
     role: "Clinical Psychologist (A)",
     meta: "RCI Licensed · 2.5+ years of experience",
     photo: null,
+    video: null,
   },
   {
     id: "psychiatrist",
@@ -125,9 +138,10 @@ export const TEAM = [
     role: "Joining our team",
     meta: "To be announced",
     photo: null,
+    video: null,
     open: true,
   },
-] as const;
+];
 
 export const ARSHITA_QUALIFICATIONS = [
   "Professional Diploma in Clinical Psychology, SGT University",
@@ -512,3 +526,7 @@ export const PRIVACY: PolicyDoc = {
   closing:
     "For questions or concerns regarding your privacy, please contact Mental Health Matters through our official communication channels.",
 };
+
+// ── Video reviews ────────────────────────────────────────────────────
+// Add entries as videos arrive (files in /public/videos), faces blurred beforehand.
+export const VIDEO_REVIEWS: { id: string; src: string; poster?: string; caption?: string }[] = [];
