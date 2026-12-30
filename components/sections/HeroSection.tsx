@@ -65,7 +65,6 @@ export function HeroSection() {
           {/* Right Circular Founder Portrait */}
           <div className="w-full md:w-5/12 flex justify-center md:justify-end">
             <div className="relative">
-              {/* Outer concentric breathing halo around portrait */}
               <div
                 aria-hidden="true"
                 className="animate-hero-breathe-outer absolute -inset-4 sm:-inset-5 rounded-full border border-[#4C6455]/35 bg-[#CEE9D6]/25"
@@ -74,7 +73,6 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="animate-hero-breathe-inner absolute -inset-2 rounded-full border border-[#8FA998]/60"
               />
-
               <div className="relative w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full p-2 bg-[#CEE9D6] ring-2 ring-[#4C6455]/40">
                 <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-[#FAF6EA]">
                   <Image
@@ -87,7 +85,6 @@ export function HeroSection() {
                   />
                 </div>
               </div>
-
             </div>
           </div>
         </div>

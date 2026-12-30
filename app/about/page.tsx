@@ -47,7 +47,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section id="team" className="bg-white border-y border-[#1C1C18]/10 py-10 sm:py-14 scroll-mt-20">
+      <section id="team" className="bg-[#E3EEDF] border-y border-[#1C1C18]/10 py-10 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Our team" title="Meet the team" />
           <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">

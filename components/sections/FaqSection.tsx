@@ -125,7 +125,7 @@ export function FaqSection({ showHeading = true }: { showHeading?: boolean }) {
       {/* Contact CTA Section */}
       <section
         id="contact"
-        className="bg-[#FFFFFF] border-t border-[#1C1C18]/10 py-14 sm:py-20"
+        className="bg-[#E3EEDF] border-t border-[#1C1C18]/10 py-14 sm:py-20"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="rounded-lg bg-[#CEE9D6] border border-[#1C1C18]/15 px-6 py-10 sm:px-12 sm:py-12 text-center">

@@ -38,7 +38,7 @@ export function CtaBand({
   text?: string;
 }) {
   return (
-    <section className="bg-[#DCEBDD] text-[#1C1C18] py-8 sm:py-10">
+    <section className="bg-[#CFE3D2] text-[#1C1C18] py-8 sm:py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 className="font-display font-bold text-xl sm:text-2xl">{title}</h2>

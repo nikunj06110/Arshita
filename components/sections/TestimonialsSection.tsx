@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/Visuals";
 // Every review is visible at once: a grid on desktop, swipeable cards on phones.
 export function TestimonialsSection() {
   return (
-    <section aria-labelledby="testimonials-heading" className="bg-white border-t border-[#1C1C18]/10 py-12 sm:py-16">
+    <section aria-labelledby="testimonials-heading" className="bg-[#E3EEDF] border-t border-[#1C1C18]/10 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div id="testimonials-heading">
           <SectionHeading eyebrow="Words of trust" title="What our clients say" />

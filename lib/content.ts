@@ -121,16 +121,14 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "individual-therapy",
     title: "Individual Therapy",
-    summary:
-      "Personalised support for emotional, behavioural and psychological concerns.",
+    summary: "Personalised support for emotional, behavioural and psychological concerns.",
     icon: "user",
     angleDeg: -90,
   },
   {
     id: "child-adolescent",
     title: "Child & Adolescent Care",
-    summary:
-      "Support for children and adolescents facing emotional, social or developmental difficulties.",
+    summary: "Support for children and adolescents facing emotional, social or developmental difficulties.",
     icon: "baby",
     angleDeg: -45,
   },
@@ -349,6 +347,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     suitedFor: ["Understanding your child", "Parenting challenges", "Home routines"],
   },
 };
+
+
 
 export const SESSION_FORMATS = [
   {

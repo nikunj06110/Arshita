@@ -49,12 +49,12 @@ export function UspSection() {
 
 export function AboutSnippet() {
   return (
-    <section className="bg-white border-y border-[#1C1C18]/10 py-12 sm:py-16">
+    <section className="bg-[#E3EEDF] border-y border-[#1C1C18]/10 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
         <ScrollReveal className="md:col-span-4 flex justify-center">
           <div className="relative">
             <Spiral color={DOODLE_COLORS.violet} className="absolute -top-5 -left-5 w-12 h-12" />
-            <Photo src={PROFILE_MANSI.src} position={PROFILE_MANSI.pos} alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-[#DCEBDD]" />
+            <Photo src={PROFILE_MANSI.src} position={PROFILE_MANSI.pos} alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-white" />
             <Heart color={DOODLE_COLORS.coral} className="absolute -bottom-3 -right-3 w-12 h-12" />
           </div>
         </ScrollReveal>
@@ -112,7 +112,7 @@ export function TeamPreview() {
 export function ServicesPreview() {
   const shown = SERVICES.slice(0, 4);
   return (
-    <section className="relative bg-white border-y border-[#1C1C18]/10 py-12 sm:py-16 overflow-hidden">
+    <section className="relative bg-[#E3EEDF] border-y border-[#1C1C18]/10 py-12 sm:py-16 overflow-hidden">
       <Leaf color={DOODLE_COLORS.leaf} className="hidden sm:block absolute right-6 top-6 w-14 h-14 opacity-70 animate-tag-c" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Our services" title="How we can help" lead="Tap a card to see more." />
@@ -159,7 +159,7 @@ export function AssessmentsPreview() {
 // Slim contact strip (replaces the large "next step" block).
 export function ConnectStrip() {
   return (
-    <section className="bg-[#DCEBDD] text-[#1C1C18]">
+    <section className="bg-[#CFE3D2] text-[#1C1C18]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="font-display font-bold text-lg sm:text-xl text-center sm:text-left">Have a question? Message us.</p>
         <div className="flex items-center gap-3">

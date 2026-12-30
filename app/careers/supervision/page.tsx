@@ -37,7 +37,7 @@ export default function SupervisionPage() {
       </section>
 
       {images.length > 0 && (
-        <section aria-label="Supervision sessions" className="bg-white border-y border-[#1C1C18]/10 py-10 sm:py-14">
+        <section aria-label="Supervision sessions" className="bg-[#E3EEDF] border-y border-[#1C1C18]/10 py-10 sm:py-14">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="In practice" title="Supervision sessions" />
             <ul className="mt-8 columns-2 md:columns-3 gap-3 sm:gap-4 [&>li]:mb-3 sm:[&>li]:mb-4">

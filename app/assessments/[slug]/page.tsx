@@ -65,7 +65,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ slu
         </div>
       </section>
 
-      <section className="bg-white border-y border-[#1C1C18]/10 py-10 sm:py-14">
+      <section className="bg-[#E3EEDF] border-y border-[#1C1C18]/10 py-10 sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="How it works" title="From first conversation to feedback" />
           <div className="mt-7">
