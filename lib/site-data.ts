@@ -104,12 +104,17 @@ export const CONCERNS = [
 ] as const;
 
 // ── Team ─────────────────────────────────────────────────────────────
+// Profile photos. Mansi: "Profile 2.jpeg", Arshita: "Profile 1.jpeg" (both in /public/images).
+export const PROFILE_MANSI = { src: "/images/Profile%202.jpeg", pos: "object-[50%_28%]" };
+export const PROFILE_ARSHITA = { src: "/images/Profile%201.jpeg", pos: "object-[50%_38%]" };
+
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   meta: string;
   photo: string | null;
+  photoPos?: string;
   /** Mini intro video, e.g. "/videos/mansi-intro.mp4". Leave null until supplied. */
   video: string | null;
   open?: boolean;
@@ -121,7 +126,8 @@ export const TEAM: TeamMember[] = [
     name: "Dr. Mansi Sharma",
     role: "Founder & Chief Psychologist",
     meta: "RCI Licensed · 12+ years of experience",
-    photo: "/images/about-founder.jpg",
+    photo: PROFILE_MANSI.src,
+    photoPos: PROFILE_MANSI.pos,
     video: null,
   },
   {
@@ -129,17 +135,9 @@ export const TEAM: TeamMember[] = [
     name: "Arshita Sharma",
     role: "Clinical Psychologist (A)",
     meta: "RCI Licensed · 2.5+ years of experience",
-    photo: null,
+    photo: PROFILE_ARSHITA.src,
+    photoPos: PROFILE_ARSHITA.pos,
     video: null,
-  },
-  {
-    id: "psychiatrist",
-    name: "Psychiatrist",
-    role: "Joining our team",
-    meta: "To be announced",
-    photo: null,
-    video: null,
-    open: true,
   },
 ];
 
@@ -166,6 +164,10 @@ export interface AssessmentCategory {
   color: string;
   intro: string;
   includes: string[];
+  /** Card image on the Assessments page. */
+  cover: string;
+  /** Photos shown inside the assessment's own page. */
+  inside: string[];
 }
 
 export const ASSESSMENTS: AssessmentCategory[] = [
@@ -176,6 +178,8 @@ export const ASSESSMENTS: AssessmentCategory[] = [
     color: DOODLE_COLORS.sky,
     intro:
       "Psychometric assessments help understand an individual's cognitive abilities, intellectual functioning, emotional patterns and behavioural functioning. They give a structured understanding of strengths and areas that may need support, and can be useful for clinical evaluation, educational planning and understanding individual needs.",
+    cover: "/images/Assessments/psychometric-cover.jpeg",
+    inside: ["/images/Assessments/psychometric-inside.jpeg"],
     includes: [
       "MISIC (Malin's Intelligence Scale for Indian Children)",
       "WAIS (Wechsler Adult Intelligence Scale)",
@@ -192,6 +196,8 @@ export const ASSESSMENTS: AssessmentCategory[] = [
     color: DOODLE_COLORS.violet,
     intro:
       "Personality assessments help explore an individual's characteristic ways of thinking, feeling, behaving and relating to others. They offer insight into personality traits, interpersonal patterns, emotional functioning and possible areas of psychological concern, and can support clinical understanding, diagnosis and treatment planning.",
+    cover: "/images/Assessments/personality-cover.jpeg",
+    inside: ["/images/Assessments/personality-inside-1.jpeg", "/images/Assessments/personality-inside-2.jpeg", "/images/Assessments/personality-inside-3.jpeg"],
     includes: [
       "MCMI-III (Millon Clinical Multiaxial Inventory)",
       "TCI (Temperament and Character Inventory)",
@@ -208,6 +214,8 @@ export const ASSESSMENTS: AssessmentCategory[] = [
     color: DOODLE_COLORS.leaf,
     intro:
       "Choosing a career can be challenging, especially with many interests, abilities and possibilities to consider. Career assessments help individuals understand their interests, aptitude, personality traits and strengths to make more informed academic and professional choices. They are particularly helpful for students, graduates and people considering a career transition.",
+    cover: "/images/Assessments/career-cover.jpeg",
+    inside: ["/images/Assessments/career-inside.jpeg"],
     includes: [
       "Career Interest Inventories",
       "Aptitude Assessments",
@@ -224,6 +232,8 @@ export const ASSESSMENTS: AssessmentCategory[] = [
     color: DOODLE_COLORS.sun,
     intro:
       "ADHD assessments help evaluate difficulties related to attention, impulsivity, hyperactivity, organisation and executive functioning, and how these affect academic, professional and everyday life. A comprehensive evaluation considers developmental history, clinical interviews, behavioural observations and standardised tools.",
+    cover: "/images/Assessments/adhd-cover.jpeg",
+    inside: ["/images/Assessments/adhd-inside.jpeg", "/images/Assessments/adhd-inside-2.jpeg"],
     includes: [
       "Conners Rating Scales",
       "DIVA-5 (Diagnostic Interview for ADHD in Adults)",
@@ -240,6 +250,8 @@ export const ASSESSMENTS: AssessmentCategory[] = [
     color: DOODLE_COLORS.coral,
     intro:
       "OCD assessments help identify the nature, frequency and severity of obsessive thoughts and compulsive behaviours, and how intrusive thoughts, repetitive behaviours and anxiety affect daily functioning and quality of life. Findings help clinicians understand symptom patterns and plan appropriate interventions.",
+    cover: "/images/Assessments/ocd-cover.jpeg",
+    inside: [],
     includes: [
       "Y-BOCS (Yale-Brown Obsessive Compulsive Scale)",
       "Obsessional Beliefs Questionnaire (OBQ)",
@@ -254,6 +266,8 @@ export const ASSESSMENTS: AssessmentCategory[] = [
     color: DOODLE_COLORS.peach,
     intro:
       "These assessments explore emotional difficulties and behavioural patterns that may be affecting relationships, academic performance, work or everyday life. They help clinicians understand symptoms, their severity and their impact on functioning, supporting further evaluation and treatment planning.",
+    cover: "/images/Assessments/emotional-cover.jpeg",
+    inside: ["/images/Assessments/emotional-inside.jpeg"],
     includes: [
       "Beck Depression Inventory (BDI)",
       "Beck Anxiety Inventory (BAI)",
@@ -272,7 +286,8 @@ export const PRICING = [
     id: "mansi",
     name: "Dr. Mansi Sharma",
     role: "RCI Licensed · 12+ years of experience",
-    photo: "/images/hero-founder.jpg",
+    photo: PROFILE_MANSI.src,
+    photoPos: PROFILE_MANSI.pos,
     indian: { individual: 3000, couple: 5000 },
     nri: { individual: 5000, couple: 7000 },
   },
@@ -280,7 +295,8 @@ export const PRICING = [
     id: "arshita",
     name: "Arshita Sharma",
     role: "Clinical Psychologist (A) · RCI Licensed · 2.5+ years of experience",
-    photo: null,
+    photo: PROFILE_ARSHITA.src,
+    photoPos: PROFILE_ARSHITA.pos,
     indian: { individual: 1500, couple: 3000 },
     nri: { individual: 3000, couple: 5000 },
   },
@@ -530,3 +546,9 @@ export const PRIVACY: PolicyDoc = {
 // ── Video reviews ────────────────────────────────────────────────────
 // Add entries as videos arrive (files in /public/videos), faces blurred beforehand.
 export const VIDEO_REVIEWS: { id: string; src: string; poster?: string; caption?: string }[] = [];
+
+// Photos for individual services (shown when a service card opens).
+export const SERVICE_PHOTOS: Record<string, string> = {
+  "individual-therapy": "/images/Assessments/service-individual.jpeg",
+  "group-therapy": "/images/Assessments/service-group.jpeg",
+};

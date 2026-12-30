@@ -28,7 +28,7 @@ export function PricingView() {
       <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {PRICING.map((p) => (
           <li key={p.id} className="rounded-3xl bg-white border border-[#1C1C18]/10 p-6 text-center">
-            <Photo src={p.photo} alt={p.name} circle label="" className="mx-auto w-32 h-32 ring-4 ring-[#DCEBDD]" />
+            <Photo src={p.photo} position={p.photoPos} alt={p.name} circle label="" className="mx-auto w-32 h-32 ring-4 ring-[#DCEBDD]" />
             <h2 className="mt-4 font-display font-bold text-xl text-[#1C1C18]">{p.name}</h2>
             <p className="text-sm text-[#424844] mt-0.5">{p.role}</p>
             <dl className="mt-5 grid grid-cols-2 gap-3">

@@ -39,6 +39,7 @@ export function Photo({
   circle = false,
   className = "",
   position = "object-top",
+  contain = false,
 }: {
   src?: string | null;
   alt: string;
@@ -46,6 +47,8 @@ export function Photo({
   circle?: boolean;
   className?: string;
   position?: string;
+  /** Show the whole image (no cropping), for diagrams and text-heavy pictures. */
+  contain?: boolean;
 }) {
   const shape = circle ? "rounded-full" : "rounded-2xl";
   return (
@@ -58,7 +61,7 @@ export function Photo({
           alt={alt}
           fill
           sizes="(max-width: 768px) 90vw, 40vw"
-          className={`object-cover ${position}`}
+          className={`${contain ? "object-contain bg-white" : "object-cover"} ${position}`}
         />
       ) : (
         <div role="img" aria-label={alt} className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#2F6B4F]/70">
@@ -246,11 +249,13 @@ export function HoverBlock({
   icon,
   color,
   title,
+  image,
   children,
 }: {
   icon: IconKey;
   color: string;
   title: string;
+  image?: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -273,7 +278,10 @@ export function HoverBlock({
       </button>
       <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
         <div className="overflow-hidden">
-          <div className="px-4 pb-4 text-sm text-[#424844] leading-snug">{children}</div>
+          <div className="px-4 pb-4 text-sm text-[#424844] leading-snug">
+            {image && <Photo src={image} alt={title} position="object-center" className="mb-3 w-full aspect-[16/9]" />}
+            {children}
+          </div>
         </div>
       </div>
     </div>

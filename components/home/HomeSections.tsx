@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICES, SERVICE_DETAILS, SITE_INFO } from "@/lib/content";
-import { ASSESSMENTS, DOODLE_COLORS, STATS, TEAM, USPS } from "@/lib/site-data";
+import { ASSESSMENTS, DOODLE_COLORS, PROFILE_MANSI, STATS, TEAM, USPS, SERVICE_PHOTOS } from "@/lib/site-data";
 import { Flower, Heart, IconBubble, Leaf, Spiral, Sun } from "@/components/ui/Doodles";
 import { CountUp, CycleDiagram, HoverBlock, Photo, SectionHeading } from "@/components/ui/Visuals";
 import { ActionButton, ScrollReveal } from "@/components/ui/MotionPrimitives";
@@ -54,7 +54,7 @@ export function AboutSnippet() {
         <ScrollReveal className="md:col-span-4 flex justify-center">
           <div className="relative">
             <Spiral color={DOODLE_COLORS.violet} className="absolute -top-5 -left-5 w-12 h-12" />
-            <Photo src="/images/about-founder.jpg" alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-[#DCEBDD]" />
+            <Photo src={PROFILE_MANSI.src} position={PROFILE_MANSI.pos} alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-[#DCEBDD]" />
             <Heart color={DOODLE_COLORS.coral} className="absolute -bottom-3 -right-3 w-12 h-12" />
           </div>
         </ScrollReveal>
@@ -82,11 +82,12 @@ export function TeamPreview() {
     <section className="bg-[#FAF6EA] py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Our team" title="The people you'll work with" />
-        <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-8">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-8 max-w-md sm:max-w-xl mx-auto">
           {TEAM.map((m) => (
             <li key={m.id} className="text-center">
               <Photo
                 src={m.photo}
+                position={m.photoPos}
                 alt={m.name}
                 circle
                 label=""
@@ -117,7 +118,7 @@ export function ServicesPreview() {
         <SectionHeading eyebrow="Our services" title="How we can help" lead="Tap a card to see more." />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 items-start">
           {shown.map((s) => (
-            <HoverBlock key={s.id} icon={serviceIcon(s.id)} color={accentFor(s.id)} title={s.title}>
+            <HoverBlock key={s.id} icon={serviceIcon(s.id)} color={accentFor(s.id)} title={s.title} image={SERVICE_PHOTOS[s.id]}>
               <p>{SERVICE_DETAILS[s.id].description}</p>
               <Link href={`/services#${s.id}`} className="mt-2 inline-flex items-center gap-1 font-semibold text-[#2F6B4F]">
                 Learn more <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

@@ -17,7 +17,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
         src="/mental%20health%20matters%203.mp4"
-        poster="/images/hero-founder.jpg"
+        poster="/images/Profile%202.jpeg"
         autoPlay
         muted
         loop
@@ -78,12 +78,12 @@ export function HeroSection() {
               <div className="relative w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full p-2 bg-[#CEE9D6] ring-2 ring-[#4C6455]/40">
                 <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-[#FAF6EA]">
                   <Image
-                    src="/images/hero-founder.jpg"
+                    src="/images/Profile%202.jpeg"
                     alt={`${SITE_INFO.founderName}, RCI-licensed Psychologist`}
                     fill
                     priority
                     sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 304px"
-                    className="object-cover object-top"
+                    className="object-cover object-[50%_28%]"
                   />
                 </div>
               </div>

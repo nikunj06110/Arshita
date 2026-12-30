@@ -20,8 +20,7 @@ export default function AssessmentsPage() {
           {ASSESSMENTS.map((a) => (
             <li key={a.slug}>
               <Link href={`/assessments/${a.slug}`} className="group block h-full rounded-2xl bg-white border border-[#1C1C18]/10 overflow-hidden hover:shadow-lg transition-shadow" style={{ borderTop: `4px solid ${a.color}` }}>
-                {/* TODO: replace with real assessment photos via the `src` prop */}
-                <Photo alt={a.title} label={a.title} className="h-36 !rounded-none" />
+                <Photo src={a.cover} alt={a.title} position="object-center" className="h-44 !rounded-none" />
                 <div className="p-4 flex items-center gap-3">
                   <IconBubble icon={a.icon} color={a.color} size="w-10 h-10" />
                   <span className="flex-1 font-display font-bold text-[#1C1C18] leading-snug">{a.title}</span>

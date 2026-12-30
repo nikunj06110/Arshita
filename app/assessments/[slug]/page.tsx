@@ -37,11 +37,21 @@ export default async function AssessmentPage({ params }: { params: Promise<{ slu
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid md:grid-cols-12 gap-8">
-        <div className="md:col-span-5">
-          {/* TODO: replace with a real photo for this assessment */}
-          <Photo alt={a.title} label={a.title} className="w-full aspect-[4/3]" />
+        <div className="md:col-span-6 grid grid-cols-2 gap-3 content-start">
+          {(a.inside.length ? a.inside : [a.cover]).map((src, i, all) => (
+            <Photo
+              key={src}
+              src={src}
+              alt={`${a.title}, illustration ${i + 1}`}
+              position="object-center"
+              contain
+              className={`w-full border border-[#1C1C18]/10 ${
+                i === 0 && (all.length === 1 || all.length % 2 === 1) ? "col-span-2 aspect-[16/10]" : "aspect-square"
+              }`}
+            />
+          ))}
         </div>
-        <div className="md:col-span-7">
+        <div className="md:col-span-6">
           <p className="text-[#424844] text-base sm:text-lg">{a.intro}</p>
           <h2 className="mt-6 font-display font-bold text-lg text-[#1C1C18]">Assessments include</h2>
           <ul className="mt-3 grid sm:grid-cols-2 gap-2.5">

@@ -65,19 +65,17 @@ export function WhatsAppGlyph({ className = "w-5 h-5" }: { className?: string })
   );
 }
 
+/** Brand logo (public/logo.jpeg, cropped from "MH Logo.jpeg"). On dark backgrounds it sits on a cream tile. */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <BrandMark className="w-10 h-10 shrink-0" />
-      <span className="leading-none">
-        <span className={`block font-display font-extrabold text-[1.05rem] tracking-tight ${light ? "text-[#FAF6EA]" : "text-[#1F4A38]"}`}>
-          Mental Health Matters
-        </span>
-        <span className={`block mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-[#DCEBDD]" : "text-[#2F6B4F]"}`}>
-          RCI Licensed Psychologists
-        </span>
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/logo.jpeg"
+      alt="Mental Health Matters"
+      width={1100}
+      height={600}
+      className={light ? "h-16 w-auto rounded-xl bg-[#FEF8EC] p-1.5" : "h-[3.6rem] w-auto"}
+    />
   );
 }
 
@@ -91,7 +89,7 @@ export function SiteHeader() {
     !!item.children?.some((c) => pathname.startsWith(c.href.split("#")[0]));
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF6EA]/95 backdrop-blur-md border-b border-[#1C1C18]/10">
+    <header className="sticky top-0 z-40 bg-[#FEF8EC]/95 backdrop-blur-md border-b border-[#1C1C18]/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-[4.25rem] flex items-center justify-between gap-4">
         <Link href="/" aria-label="Mental Health Matters, home" className="shrink-0 rounded-md">
           <Logo />

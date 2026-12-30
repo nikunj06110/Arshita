@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICES, SERVICE_DETAILS, SESSION_FORMATS } from "@/lib/content";
-import { CONCERNS, DOODLE_COLORS, type IconKey } from "@/lib/site-data";
+import { CONCERNS, DOODLE_COLORS, type IconKey, SERVICE_PHOTOS } from "@/lib/site-data";
 import { ConcernDoodle } from "@/components/ui/Doodles";
 import { FlowSteps, SectionHeading } from "@/components/ui/Visuals";
 import { HoverBlock } from "@/components/ui/Visuals";
@@ -25,7 +25,7 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-start">
           {SERVICES.map((s) => (
             <div key={s.id} id={s.id} className="scroll-mt-24">
-              <HoverBlock icon={serviceIcon(s.id)} color={accentFor(s.id)} title={s.title}>
+              <HoverBlock icon={serviceIcon(s.id)} color={accentFor(s.id)} title={s.title} image={SERVICE_PHOTOS[s.id]}>
                 <p>{SERVICE_DETAILS[s.id].description}</p>
                 <Link href={`/book?service=${s.id}`} className="mt-2 inline-flex items-center gap-1 font-semibold text-[#2F6B4F]">
                   Book this <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

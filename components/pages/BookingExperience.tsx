@@ -383,11 +383,11 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
         <div className="bg-white rounded-md overflow-hidden">
           <div className="flex items-center gap-4 p-6 bg-[#F6F3EC]">
             <Image
-              src="/images/hero-founder.jpg"
+              src="/images/Profile%202.jpeg"
               alt={`Portrait of ${SITE_INFO.founderName}`}
               width={64}
               height={64}
-              className="w-16 h-16 rounded-full object-cover object-top"
+              className="w-16 h-16 rounded-full object-cover object-[50%_28%]"
             />
             <div>
               <p className="font-display font-bold text-lg text-[#1C1C18]">{SITE_INFO.founderName}</p>

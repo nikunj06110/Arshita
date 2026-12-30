@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ARSHITA_QUALIFICATIONS, DOODLE_COLORS, FOUNDER_NOTE, TEAM } from "@/lib/site-data";
+import { ARSHITA_QUALIFICATIONS, PROFILE_MANSI, DOODLE_COLORS, FOUNDER_NOTE, TEAM } from "@/lib/site-data";
 import { CtaBand, PageHeader, PageShell } from "@/components/pages/PageShell";
 import { Heart, IconBubble, Spiral } from "@/components/ui/Doodles";
 import { FlowSteps, Photo, SectionHeading } from "@/components/ui/Visuals";
@@ -22,7 +22,7 @@ export default function AboutPage() {
           <div className="md:col-span-5 flex justify-center">
             <div className="relative">
               <Spiral color={DOODLE_COLORS.violet} className="absolute -top-5 -left-5 w-14 h-14" />
-              <Photo src="/images/about-founder.jpg" alt="Dr. Mansi Sharma" className="w-64 sm:w-72 aspect-[3/4] ring-4 ring-[#DCEBDD]" />
+              <Photo src={PROFILE_MANSI.src} position={PROFILE_MANSI.pos} alt="Dr. Mansi Sharma" className="w-64 sm:w-72 aspect-[3/4] ring-4 ring-[#DCEBDD]" />
               <Heart color={DOODLE_COLORS.coral} className="absolute -bottom-3 -right-3 w-14 h-14" />
             </div>
           </div>
@@ -50,7 +50,7 @@ export default function AboutPage() {
       <section id="team" className="bg-white border-y border-[#1C1C18]/10 py-10 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Our team" title="Meet the team" />
-          <ul className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {TEAM.map((m) => (
               <li
                 key={m.id}
@@ -68,7 +68,7 @@ export default function AboutPage() {
                     <source src={m.video} />
                   </video>
                 ) : (
-                  <Photo src={m.photo} alt={m.name} circle label="" className="mx-auto w-32 h-32 ring-4 ring-[#DCEBDD]" />
+                  <Photo src={m.photo} position={m.photoPos} alt={m.name} circle label="" className="mx-auto w-32 h-32 ring-4 ring-[#DCEBDD]" />
                 )}
                 <p className="mt-3 font-display font-bold text-lg text-[#1C1C18]">{m.name}</p>
                 <p className="text-sm font-semibold text-[#2F6B4F]">{m.role}</p>

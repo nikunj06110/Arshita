@@ -17,13 +17,8 @@ export default function CollaboratePage() {
       <PageHeader eyebrow="Our Work & Collaborations" title="Taking mental health beyond the consulting room" lead="Schools, workplaces, healthcare institutions, families and communities: wherever people learn, work and live." />
 
       {/* Media */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-        <ul className="grid grid-cols-3 gap-3 sm:gap-5">
-          {/* TODO: replace with workshop photos/videos (pink suit set) */}
-          {[0, 1, 2].map((i) => (
-            <li key={i}><Photo alt="Workshop moment" label="Workshop photo / video" className="aspect-[4/3] w-full" /></li>
-          ))}
-        </ul>
+      <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+        <Photo src="/images/collaboration.jpeg" alt="Dr. Mansi Sharma leading a workshop for teachers at Doon Cambridge School" position="object-center" className="w-full aspect-[4/3] sm:aspect-[16/10] ring-4 ring-[#DCEBDD]" />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
