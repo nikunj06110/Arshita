@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import { CheckCircle2, Lock, MapPin, MessageCircle, ShieldCheck, Video } from "lucide-react";
 import {
   BOOKING_MODES,
@@ -11,6 +10,8 @@ import {
   SESSION_DETAILS,
   SITE_INFO,
 } from "@/lib/content";
+import { TEAM } from "@/lib/site-data";
+import { Photo } from "@/components/ui/Visuals";
 
 interface DateOption {
   iso: string;
@@ -23,6 +24,8 @@ const SESSION_TYPES = [
   { id: DISCOVERY_CALL.id, title: DISCOVERY_CALL.title },
   ...SERVICES.map((s) => ({ id: s.id, title: s.title })),
 ];
+
+const THERAPISTS = TEAM.map((m) => ({ id: m.id, name: m.name, role: m.role, photo: m.photo, pos: m.photoPos }));
 
 const INPUT =
   "w-full rounded-md border border-[#C2C8C2] bg-white px-3.5 py-2.5 text-[0.95rem] text-[#1C1C18] placeholder:text-[#727973] focus:outline-2 focus:outline-offset-1 focus:outline-[#4C6455] focus:border-[#4C6455]";
@@ -87,9 +90,12 @@ function Field({
   );
 }
 
-export function BookingExperience({ initialService = "" }: { initialService?: string }) {
+export function BookingExperience({ initialService = "", initialTherapist = "" }: { initialService?: string; initialTherapist?: string }) {
   const [sessionId, setSessionId] = useState(
     SESSION_TYPES.some((t) => t.id === initialService) ? initialService : DISCOVERY_CALL.id
+  );
+  const [therapistId, setTherapistId] = useState(
+    THERAPISTS.some((t) => t.id === initialTherapist) ? initialTherapist : THERAPISTS[0].id
   );
   const [mode, setMode] = useState<string>(BOOKING_MODES[0]);
   const [dates, setDates] = useState<DateOption[]>([]);
@@ -111,6 +117,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
 
   const session = SESSION_TYPES.find((t) => t.id === sessionId) ?? SESSION_TYPES[0];
   const details = SESSION_DETAILS[sessionId] ?? {};
+  const therapist = THERAPISTS.find((t) => t.id === therapistId) ?? THERAPISTS[0];
   const date = dates.find((d) => d.iso === dateIso);
   const clearError = (key: string) =>
     setErrors((prev) => (prev[key] ? { ...prev, [key]: "" } : prev));
@@ -134,6 +141,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
       `Phone: ${phone.trim()}`,
       email.trim() && `Email: ${email.trim()}`,
       `Session: ${session.title}`,
+      `Therapist: ${therapist.name}`,
       `Mode: ${mode}`,
       date && `Preferred slot: ${date.full}, ${time} IST`,
       note.trim() && `Note: ${note.trim()}`,
@@ -146,6 +154,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
 
   const summaryRows: [string, string][] = [
     ["Session type", session.title],
+    ["Therapist", therapist.name],
     ["Mode", mode],
     ["Date & time", date ? `${date.full}${time ? ` · ${time}` : ""}` : "Choose a date"],
   ];
@@ -186,7 +195,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
           <form onSubmit={onSubmit} noValidate className="bg-white rounded-md p-6 md:p-8 space-y-9">
             {/* 1. Session type */}
             <div>
-              <StepHeading id="step-session" step={1} title="Choose your session type" aside="Step 1 of 4" />
+              <StepHeading id="step-session" step={1} title="Choose your session type" aside="Step 1 of 5" />
               <div role="radiogroup" aria-labelledby="step-session" className="flex flex-wrap gap-2.5">
                 {SESSION_TYPES.map((t) => (
                   <button
@@ -205,9 +214,34 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
               </div>
             </div>
 
-            {/* 2. Mode */}
+            {/* 2. Therapist */}
             <div>
-              <StepHeading id="step-mode" step={2} title="Select your preferred mode" aside="Step 2 of 4" />
+              <StepHeading id="step-therapist" step={2} title="Choose your therapist" aside="Step 2 of 5" />
+              <div role="radiogroup" aria-labelledby="step-therapist" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {THERAPISTS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={t.id === therapistId}
+                    onClick={() => setTherapistId(t.id)}
+                    className={`flex items-center gap-3 rounded-md p-3 text-left transition-colors cursor-pointer ${
+                      t.id === therapistId ? CHIP_ON : CHIP_OFF
+                    }`}
+                  >
+                    <Photo src={t.photo} position={t.pos} alt={t.name} circle label="" className="w-14 h-14 shrink-0" />
+                    <span>
+                      <span className="block font-display font-bold text-sm leading-tight">{t.name}</span>
+                      <span className="block mt-0.5 text-xs leading-snug opacity-80">{t.role}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 3. Mode */}
+            <div>
+              <StepHeading id="step-mode" step={3} title="Select your preferred mode" aside="Step 3 of 5" />
               <div
                 role="radiogroup"
                 aria-labelledby="step-mode"
@@ -237,7 +271,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
 
             {/* 3. Date & time */}
             <div>
-              <StepHeading id="step-when" step={3} title="Pick a date & time" aside="IST (India Standard Time)" />
+              <StepHeading id="step-when" step={4} title="Pick a date & time" aside="IST (India Standard Time)" />
               <div role="radiogroup" aria-label="Date" className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mb-5 min-h-[4.25rem]">
                 {dates.map((d) => (
                   <button
@@ -290,7 +324,7 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
 
             {/* 4. Details */}
             <div className="space-y-4">
-              <StepHeading id="step-details" step={4} title="Your details" aside="Step 4 of 4" />
+              <StepHeading id="step-details" step={5} title="Your details" aside="Step 5 of 5" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field id="client-name" label="Full name" error={errors.name}>
                   <input
@@ -382,15 +416,9 @@ export function BookingExperience({ initialService = "" }: { initialService?: st
       <aside aria-label="Booking summary" className="lg:col-span-5 lg:sticky lg:top-24">
         <div className="bg-white rounded-md overflow-hidden">
           <div className="flex items-center gap-4 p-6 bg-[#F6F3EC]">
-            <Image
-              src="/images/Profile%202.jpeg"
-              alt={`Portrait of ${SITE_INFO.founderName}`}
-              width={64}
-              height={64}
-              className="w-16 h-16 rounded-full object-cover object-[50%_28%]"
-            />
+            <Photo src={therapist.photo} position={therapist.pos} alt={`Portrait of ${therapist.name}`} circle label="" className="w-16 h-16 shrink-0" />
             <div>
-              <p className="font-display font-bold text-lg text-[#1C1C18]">{SITE_INFO.founderName}</p>
+              <p className="font-display font-bold text-lg text-[#1C1C18]">{therapist.name}</p>
               <p className="text-sm text-[#424844]">RCI-Licensed Psychologist</p>
             </div>
           </div>

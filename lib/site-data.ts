@@ -297,7 +297,7 @@ export const PRICING = [
     role: "Clinical Psychologist (A) · RCI Licensed · 2.5+ years of experience",
     photo: PROFILE_ARSHITA.src,
     photoPos: PROFILE_ARSHITA.pos,
-    indian: { individual: 1500, couple: 3000 },
+    indian: { individual: 2000, couple: 3500 },
     nri: { individual: 3000, couple: 5000 },
   },
 ];
@@ -547,8 +547,39 @@ export const PRIVACY: PolicyDoc = {
 // Add entries as videos arrive (files in /public/videos), faces blurred beforehand.
 export const VIDEO_REVIEWS: { id: string; src: string; poster?: string; caption?: string }[] = [];
 
-// Photos for individual services (shown when a service card opens).
-export const SERVICE_PHOTOS: Record<string, string> = {
-  "individual-therapy": "/images/Assessments/service-individual.jpeg",
-  "group-therapy": "/images/Assessments/service-group.jpeg",
+// Pictures shown when a service card opens (one or more per service).
+export const SERVICE_PHOTOS: Record<string, string[]> = {
+  "individual-therapy": ["/images/Assessments/service-individual.jpeg"],
+  "group-therapy": ["/images/Assessments/service-group.jpeg"],
+  "couples-family": ["/images/illustrations/couple.jpg", "/images/illustrations/family.jpg"],
+  "trauma-grief": ["/images/illustrations/trauma-grief.jpg"],
+  "parent-guidance": ["/images/illustrations/parent-guidance.jpg"],
+  "early-intervention": ["/images/illustrations/early-intervention.jpg"],
+};
+
+// Illustrations for the Careers pages.
+export const CAREER_PHOTOS = {
+  supervision: "/images/illustrations/supervision.jpg",
+  internship: "/images/illustrations/internship.jpg",
+};
+
+// Arshita's introduction on the About page.
+export const ARSHITA_NOTE = {
+  quote: "Learning to meet yourself with curiosity, rather than judgement.",
+  intro:
+    "Hi, I'm Arshita, a Licensed Psychologist at Mental Health Matters. I believe therapy is a space where we learn to understand ourselves with greater compassion, explore our experiences without judgement, and make room for meaningful change. My approach is rooted in empathy, curiosity and evidence-based therapies.",
+  areas: [
+    { label: "Anxiety, stress & overthinking", icon: "brain" },
+    { label: "Depression & low mood", icon: "heart-handshake" },
+    { label: "Relationship & family concerns", icon: "users" },
+    { label: "Grief, loss & life transitions", icon: "route" },
+    { label: "Self-esteem & self-worth", icon: "target" },
+    { label: "Emotional regulation & anger management", icon: "scale" },
+    { label: "Trauma & difficult life experiences", icon: "shield-check" },
+    { label: "Addiction & behavioural concerns", icon: "repeat" },
+    { label: "Academic pressure & career-related stress", icon: "graduation" },
+    { label: "Personal growth & self-discovery", icon: "compass" },
+    { label: "Adolescent & child mental health", icon: "puzzle" },
+    { label: "Couple & interpersonal concerns", icon: "message" },
+  ] as { label: string; icon: IconKey }[],
 };

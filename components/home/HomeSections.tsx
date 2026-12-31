@@ -118,7 +118,7 @@ export function ServicesPreview() {
         <SectionHeading eyebrow="Our services" title="How we can help" lead="Tap a card to see more." />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 items-start">
           {shown.map((s) => (
-            <HoverBlock key={s.id} icon={serviceIcon(s.id)} color={accentFor(s.id)} title={s.title} image={SERVICE_PHOTOS[s.id]}>
+            <HoverBlock key={s.id} icon={serviceIcon(s.id)} color={accentFor(s.id)} title={s.title} images={SERVICE_PHOTOS[s.id]}>
               <p>{SERVICE_DETAILS[s.id].description}</p>
               <Link href={`/services#${s.id}`} className="mt-2 inline-flex items-center gap-1 font-semibold text-[#2F6B4F]">
                 Learn more <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

@@ -26,6 +26,15 @@ function FacebookGlyph() {
   );
 }
 
+function YoutubeGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+      <path d="M10 9.5v5l4.5-2.5L10 9.5Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 function LinkedinGlyph() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
@@ -111,6 +120,15 @@ export function FooterSection() {
               className={ICON_LINK}
             >
               <FacebookGlyph />
+            </a>
+            <a
+              href={SITE_INFO.youtubeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className={ICON_LINK}
+            >
+              <YoutubeGlyph />
             </a>
             <a
               href={SITE_INFO.linkedinHref}

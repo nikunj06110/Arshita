@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { SITE_INFO } from "@/lib/content";
-import { SUPERVISION_AREAS } from "@/lib/site-data";
-import { CycleDiagram, SectionHeading } from "@/components/ui/Visuals";
+import { CAREER_PHOTOS, SUPERVISION_AREAS } from "@/lib/site-data";
+import { CycleDiagram, Photo, SectionHeading } from "@/components/ui/Visuals";
 import { CtaBand, PageHeader, PageShell } from "@/components/pages/PageShell";
 
 export const metadata: Metadata = {
@@ -52,9 +52,12 @@ export default function SupervisionPage() {
         </section>
       )}
 
-      <section className="bg-[#FAF6EA] py-10 sm:py-14 text-center">
-        <div className="mx-auto max-w-3xl px-4">
-          <SectionHeading eyebrow="Who can apply?" title="Clinical psychologists, psychology trainees and mental health professionals" lead="Seeking professional guidance." />
+      <section className="bg-[#FAF6EA] py-10 sm:py-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+          <Photo src={CAREER_PHOTOS.supervision} alt="A psychologist leading a supervision group" position="object-center" contain className="w-full aspect-[4/5] max-w-sm mx-auto" />
+          <div className="text-center md:text-left">
+            <SectionHeading center={false} eyebrow="Who can apply?" title="Clinical psychologists, psychology trainees and mental health professionals" lead="Seeking professional guidance." />
+          </div>
         </div>
       </section>
 

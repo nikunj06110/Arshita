@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_INFO } from "@/lib/content";
-import { DOODLE_COLORS, INTERNSHIP_FORMATS, TRAINING_LEARN, WORKSHOP_THERAPIES } from "@/lib/site-data";
-import { CycleDiagram, SectionHeading } from "@/components/ui/Visuals";
+import { CAREER_PHOTOS, DOODLE_COLORS, INTERNSHIP_FORMATS, TRAINING_LEARN, WORKSHOP_THERAPIES } from "@/lib/site-data";
+import { CycleDiagram, Photo, SectionHeading } from "@/components/ui/Visuals";
 import { IconBubble } from "@/components/ui/Doodles";
 import { CtaBand, PageHeader, PageShell } from "@/components/pages/PageShell";
 
@@ -43,8 +43,13 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-10 sm:py-14 text-center">
-        <SectionHeading eyebrow="Who can apply?" title="BA and MA/MSc Psychology students and psychology graduates" />
+      <section className="bg-[#FAF6EA] py-10 sm:py-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+          <Photo src={CAREER_PHOTOS.internship} alt="Interns and a supervisor discussing cases around a table" position="object-center" contain className="w-full aspect-[5/4] max-w-md mx-auto" />
+          <div className="text-center md:text-left">
+            <SectionHeading center={false} eyebrow="Who can apply?" title="BA and MA/MSc Psychology students and psychology graduates" />
+          </div>
+        </div>
       </section>
 
       <CtaBand title="Apply for an internship" text={`Email ${SITE_INFO.email} or message us on WhatsApp.`} />

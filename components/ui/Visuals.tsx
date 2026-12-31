@@ -249,13 +249,13 @@ export function HoverBlock({
   icon,
   color,
   title,
-  image,
+  images,
   children,
 }: {
   icon: IconKey;
   color: string;
   title: string;
-  image?: string;
+  images?: string[];
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -279,7 +279,13 @@ export function HoverBlock({
       <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
         <div className="overflow-hidden">
           <div className="px-4 pb-4 text-sm text-[#424844] leading-snug">
-            {image && <Photo src={image} alt={title} position="object-center" className="mb-3 w-full aspect-[16/9]" />}
+            {images && images.length > 0 && (
+              <div className={`mb-3 grid gap-2 ${images.length > 1 ? "grid-cols-2" : ""}`}>
+                {images.map((src, i) => (
+                  <Photo key={src} src={src} alt={`${title}, illustration ${i + 1}`} position="object-center" contain className="w-full aspect-[4/3]" />
+                ))}
+              </div>
+            )}
             {children}
           </div>
         </div>

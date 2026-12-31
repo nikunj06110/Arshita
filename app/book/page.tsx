@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; therapist?: string }>;
 }) {
-  const { service } = await searchParams;
+  const { service, therapist } = await searchParams;
 
   return (
     <PageShell>
@@ -23,7 +23,7 @@ export default async function BookPage({
         lead="A gentle, confidential first step toward emotional clarity."
       />
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <BookingExperience initialService={service} />
+        <BookingExperience initialService={service} initialTherapist={therapist} />
       </section>
     </PageShell>
   );

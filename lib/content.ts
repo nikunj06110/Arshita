@@ -64,8 +64,11 @@ export const SITE_INFO = {
   facebookHref: "https://www.facebook.com/mentalhealthhmatters",
   // Sanity-powered blog. Set NEXT_PUBLIC_BLOG_URL to the live Sanity blog address.
   blogHref: process.env.NEXT_PUBLIC_BLOG_URL ?? "",
-  email: "hello@mentalhealthmatters247.com", // TODO: confirm the collaboration / enquiry mail id
+  email: "hellomentalhealthmatters@gmail.com",
+  googleReviewsHref:
+    "https://www.google.com/search?gs_ssp=eJzj4tVP1zc0TCuqyDPKNik2YLRSNagwtjRIMbRMskgxSEtLMjFLsTKoSEk0TDO1NLIwsUhJMrFMTfGSSSlSyE3MK85UKM5ILMpNVCgorkzOyM_JT88sLgEAIi4a4w&q=dr+mansi+sharma+psychologist&oq=dr+mansi&gs_lcrp=EgZjaHJvbWUqDwgBEC4YJxivARjHARiOBTIGCAAQRRg5Mg8IARAuGCcYrwEYxwEYjgUyCggCEAAYgAQYtAcyBwgDEAAYgAQyBggEEEUYOzIGCAUQRRg9MgYIBhBFGD0yBggHEEUYPdIBCDI3MTJqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8",
   instagramHref: "https://www.instagram.com/mental_healthh_matters/",
+  youtubeHref: "https://www.youtube.com/channel/UCnaGWr8ebxDqo_RZBkzVyLw",
   linkedinHref: "https://www.linkedin.com/in/mental-health-matters-306281454/",
   copyright: "© 2026 Mental Health Matters. All rights reserved.",
 };
@@ -224,37 +227,67 @@ export const FOUNDER_CONTENT = {
   ],
 };
 
-// Reviews are taken from the Google reviews shown on mentalhealthmatters247.com.
+// Selected from the public Google reviews (4.9 average, 65 reviews).
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t1",
     quote:
-      "Mansi is an exceptional therapist. What stood out the most was her genuine empathy and she created a safe, non-judgmental space where I felt truly heard and understood.",
-    author: "Shahtan Khare, Google review",
+      "Working here has shown me firsthand what a well-organized and compassionate mental health clinic this is. Dr. Mansi and Ms Arshita genuinely prioritizes quality care and strict confidentiality in everything they do. They provide thoughtful counseling and psychological support tailored to individual needs, backed by responsive communication and a peaceful environment. Both the therapists are warm, approachable, and deeply committed to everyone's well-being—making it a truly supportive space for both clients and the people who work here.",
+    author: "Reema Yadav",
     rating: 5,
   },
   {
     id: "t2",
     quote:
-      "One of the best therapists in Gurgaon. She helped me through my toughest phase. Very empathetic and logical.",
-    author: "Manasi Sharma, Google review",
+      "I’ve been working with Dr. Mansi Sharma for several years now, and I can honestly say she has had a meaningful impact on my life. She creates a space that feels safe, non-judgmental, and genuinely supportive, while also helping me challenge my patterns and grow in ways I didn’t think were possible. Her approach is thoughtful, patient, and grounded, and I always leave sessions with more clarity and direction. I’m very grateful for the consistency and care she’s shown over the years, and I would highly recommend her to anyone looking for a therapist who truly listens and helps you move forward. :)",
+    author: "Swati Maurya",
     rating: 5,
   },
   {
     id: "t3",
     quote:
-      "I\u2019ve been working with Dr. Mansi Sharma for several years now, and I can honestly say she has had a meaningful impact on my life. She creates a space that feels safe, non-judgmental, and genuinely supportive, while also helping me challenge patterns and grow in ways I didn\u2019t think were possible.",
-    author: "Swati Maurya, Google review",
+      "I have been taking therapy with Dr.Mansi for over 3 years now. I love the fact that she’s available in her clinic and online too for therapy sessions. She’s a wonderful doctor. Empathetic , great listener and an even better guide. Every time i have felt anxious , i know i can go to Dr.Mansi and i know i will be stress free post the session. Highly recommend her to anyone who’s looking for a caring , patient and compassionate therapist. So grateful to have found her .",
+    author: "SEMREQ",
     rating: 5,
   },
   {
     id: "t4",
     quote:
+      "Dr. Mansi is really the sweetest and a very patient therapist. She creates a safe and non-judgmental space where one feels heard and understood. Her insights and practical suggestions have really helped me navigate many situations.",
+    author: "Priyanka Makkar",
+    rating: 5,
+  },
+  {
+    id: "t5",
+    quote:
+      "Mansi ma'am is very patient as a therapist. She is a mix of humour and logic. Cant imagine my problems solving without her. Cant thank her enough. Best help. Best support and best beauty with brains.",
+    author: "Aayushi Mishra",
+    rating: 5,
+  },
+  {
+    id: "t6",
+    quote:
+      "Mansi is an exceptional therapist. What stood out the most was her genuine empathy and she created a safe, non-judgmental space where I felt truly heard and understood.",
+    author: "Shantan Khare",
+    rating: 5,
+  },
+  {
+    id: "t7",
+    quote:
       "I had recently referred a client to Mansi who was going through extreme anxiety and depression symptoms and happy to see the improvement that has come in him. I would highly recommend her.",
-    author: "Anil Kumar, Google review",
+    author: "Anil Kumar",
+    rating: 5,
+  },
+  {
+    id: "t8",
+    quote:
+      "shes a very understanding and kind psychologist. Really helped me manage anxiety and stress and balance out my life. took sessions for a few months and noticed a lot of change in myself.",
+    author: "gunanya chaudhary",
     rating: 5,
   },
 ];
+
+export const GOOGLE_RATING = { score: "4.9", count: 65 } as const;
 
 export const FAQS: FaqItem[] = [
   {

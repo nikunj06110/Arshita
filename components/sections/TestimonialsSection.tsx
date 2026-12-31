@@ -1,10 +1,10 @@
 import React from "react";
 import { Star } from "lucide-react";
-import { TESTIMONIALS } from "@/lib/content";
+import { GOOGLE_RATING, SITE_INFO, TESTIMONIALS } from "@/lib/content";
 import { VIDEO_REVIEWS } from "@/lib/site-data";
 import { SectionHeading } from "@/components/ui/Visuals";
 
-// Every review is visible at once: a grid on desktop, swipeable cards on phones.
+// A selection of Google reviews, all visible at once: two balanced columns on desktop, swipeable cards on phones.
 export function TestimonialsSection() {
   return (
     <section aria-labelledby="testimonials-heading" className="bg-[#E3EEDF] border-t border-[#1C1C18]/10 py-12 sm:py-16">
@@ -13,19 +13,37 @@ export function TestimonialsSection() {
           <SectionHeading eyebrow="Words of trust" title="What our clients say" />
         </div>
 
-        <ul className="mt-8 flex md:grid md:grid-cols-2 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 -mx-4 px-4 md:mx-0 md:px-0">
+        <p className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-[#1F4A38]">
+          <Star className="w-4 h-4 text-[#F2B134] fill-[#F2B134]" aria-hidden="true" />
+          {GOOGLE_RATING.score} on Google · {GOOGLE_RATING.count} reviews
+        </p>
+
+        <ul className="mt-8 flex md:block md:columns-2 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 gap-4 -mx-4 px-4 md:mx-0 md:px-0">
           {TESTIMONIALS.map((t) => (
-            <li key={t.id} className="snap-center shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-2xl bg-[#FAF6EA] border border-[#1C1C18]/10 p-5 flex flex-col" style={{ borderTop: "3px solid #F2B134" }}>
-              <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
-                {Array.from({ length: t.rating }).map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-[#F2B134] fill-[#F2B134]" aria-hidden="true" />
-                ))}
-              </div>
-              <blockquote className="mt-3 text-[0.95rem] text-[#1C1C18] leading-relaxed flex-1">“{t.quote}”</blockquote>
-              <p className="mt-3 text-sm font-semibold text-[#2F6B4F]">{t.author}</p>
+            <li
+              key={t.id}
+              className="snap-center shrink-0 w-[85%] sm:w-[60%] md:w-auto md:mb-4 md:break-inside-avoid rounded-2xl bg-[#FAF6EA] border border-[#1C1C18]/10 p-5 flex flex-col"
+              style={{ borderTop: "3px solid #F2B134" }}
+            >
+              <blockquote className="text-[0.95rem] text-[#1C1C18] leading-relaxed flex-1">“{t.quote}”</blockquote>
+              <p className="mt-3 text-sm font-semibold text-[#2F6B4F]">
+                {t.author} <span className="font-normal text-[#424844]">· Google review</span>
+              </p>
             </li>
           ))}
         </ul>
+
+        <div className="mt-6 text-center">
+          <a
+            href={SITE_INFO.googleReviewsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white border border-[#2F6B4F]/40 text-[#1F4A38] font-semibold px-6 py-2.5 text-sm hover:bg-[#FAF6EA]"
+          >
+            <Star className="w-4 h-4 text-[#F2B134] fill-[#F2B134]" aria-hidden="true" />
+            Read more reviews on Google
+          </a>
+        </div>
 
         {VIDEO_REVIEWS.length > 0 && (
           <div className="mt-8">

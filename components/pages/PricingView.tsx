@@ -41,7 +41,7 @@ export function PricingView() {
                 <dd className="mt-1 font-display font-extrabold text-2xl text-[#1F4A38] tabular-nums">{inr(p[who].couple)}</dd>
               </div>
             </dl>
-            <Link href="/book" className="mt-5 inline-flex rounded-full bg-[#2F6B4F] text-white font-semibold px-6 py-2.5 text-sm hover:bg-[#245640]">
+            <Link href={`/book?therapist=${p.id}`} className="mt-5 inline-flex rounded-full bg-[#2F6B4F] text-white font-semibold px-6 py-2.5 text-sm hover:bg-[#245640]">
               Book with {p.name.split(" ")[0] === "Dr." ? "Dr. Mansi" : p.name.split(" ")[0]}
             </Link>
           </li>

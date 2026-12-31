@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ARSHITA_QUALIFICATIONS, PROFILE_MANSI, DOODLE_COLORS, FOUNDER_NOTE, TEAM } from "@/lib/site-data";
+import { ARSHITA_NOTE, DOODLE_COLORS, FOUNDER_NOTE, PROFILE_ARSHITA, PROFILE_MANSI, TEAM } from "@/lib/site-data";
 import { CtaBand, PageHeader, PageShell } from "@/components/pages/PageShell";
-import { Heart, IconBubble, Spiral } from "@/components/ui/Doodles";
-import { FlowSteps, Photo, SectionHeading } from "@/components/ui/Visuals";
+import { Heart, IconBubble, Sparkle, Spiral, Squiggle } from "@/components/ui/Doodles";
+import { Photo, SectionHeading } from "@/components/ui/Visuals";
 
 export const metadata: Metadata = {
   title: "About Us | Mental Health Matters",
   description: "Meet the founder and team at Mental Health Matters, RCI-licensed psychologists in Gurugram.",
 };
+
+const COLORS = Object.values(DOODLE_COLORS);
 
 export default function AboutPage() {
   const arshita = TEAM[1];
@@ -79,25 +80,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Arshita's qualifications as a flow */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <SectionHeading eyebrow={arshita.name} title="Her training, step by step" />
-        <div className="mt-7">
-          <FlowSteps
-            steps={[
-              { title: "B.A. (Hons.) Psychology", text: "Delhi University", icon: "book", color: DOODLE_COLORS.sky },
-              { title: "M.Sc. Clinical Psychology", text: "Christ University", icon: "graduation", color: DOODLE_COLORS.violet },
-              { title: "Professional Diploma in Clinical Psychology", text: "SGT University", icon: "shield-check", color: DOODLE_COLORS.leaf },
-            ]}
-          />
+      {/* Arshita's introduction */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-4 flex justify-center">
+            <div className="relative">
+              <Sparkle color={DOODLE_COLORS.sun} className="absolute -top-4 -right-4 w-12 h-12" />
+              <Photo src={PROFILE_ARSHITA.src} position={PROFILE_ARSHITA.pos} alt={arshita.name} circle label="" className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-[#DCEBDD]" />
+            </div>
+          </div>
+          <div className="md:col-span-8 text-center md:text-left">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2F6B4F]">{arshita.name} · Licensed Psychologist</p>
+            <blockquote className="mt-2 font-display font-bold text-2xl sm:text-3xl leading-snug text-[#1C1C18]">
+              “{ARSHITA_NOTE.quote}”
+            </blockquote>
+            <p className="mt-4 text-[#424844] text-base sm:text-lg max-w-[60ch] mx-auto md:mx-0">{ARSHITA_NOTE.intro}</p>
+          </div>
         </div>
-        <p className="sr-only">{ARSHITA_QUALIFICATIONS.join("; ")}</p>
-        <div className="mt-6 text-center">
-          <IconBubble icon="heart-handshake" color={DOODLE_COLORS.coral} size="w-9 h-9" iconClass="w-4 h-4" />
-          <p className="mt-1 text-sm text-[#424844]">
-            See our <Link href="/pricing" className="font-semibold text-[#2F6B4F] underline underline-offset-4">session fees</Link>
-          </p>
-        </div>
+
+        <h2 className="mt-12 text-center font-display font-bold text-xl sm:text-2xl text-[#1C1C18]">Areas I can help you with</h2>
+        <Squiggle color={DOODLE_COLORS.sun} className="mx-auto mt-2 w-24 h-4" />
+        <ul className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
+          {ARSHITA_NOTE.areas.map((a, i) => (
+            <li key={a.label} className="flex items-center gap-3 rounded-2xl bg-white border border-[#1C1C18]/10 p-3">
+              <IconBubble icon={a.icon} color={COLORS[i % COLORS.length]} size="w-10 h-10" />
+              <span className="text-sm font-semibold text-[#1C1C18] leading-snug">{a.label}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <CtaBand />
