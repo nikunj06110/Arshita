@@ -272,7 +272,12 @@ export function HoverBlock({
         onClick={() => setOpen((o) => !o)}
         className="w-full text-left p-4 flex items-center gap-3 cursor-pointer"
       >
-        <IconBubble icon={icon} color={color} size="w-11 h-11" />
+        {images && images.length > 0 ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={images[0]} alt="" className="w-14 h-14 shrink-0 rounded-xl object-contain bg-white border border-[#1C1C18]/10" />
+        ) : (
+          <IconBubble icon={icon} color={color} size="w-11 h-11" />
+        )}
         <span className="flex-1 font-display font-bold text-[#1C1C18] leading-snug">{title}</span>
         <ChevronDown className={`w-4 h-4 text-[#2F6B4F] transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>

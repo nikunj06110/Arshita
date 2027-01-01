@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { GOOGLE_RATING, SITE_INFO, TESTIMONIALS } from "@/lib/content";
 import { VIDEO_REVIEWS } from "@/lib/site-data";
 import { SectionHeading } from "@/components/ui/Visuals";
+import { ReviewCard } from "@/components/sections/ReviewCard";
 
 // A selection of Google reviews, all visible at once: two balanced columns on desktop, swipeable cards on phones.
 export function TestimonialsSection() {
@@ -18,18 +19,9 @@ export function TestimonialsSection() {
           {GOOGLE_RATING.score} on Google · {GOOGLE_RATING.count} reviews
         </p>
 
-        <ul className="mt-8 flex md:block md:columns-2 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 gap-4 -mx-4 px-4 md:mx-0 md:px-0">
+        <ul className="mt-8 flex md:grid md:grid-cols-2 items-start overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 gap-4 -mx-4 px-4 md:mx-0 md:px-0">
           {TESTIMONIALS.map((t) => (
-            <li
-              key={t.id}
-              className="snap-center shrink-0 w-[85%] sm:w-[60%] md:w-auto md:mb-4 md:break-inside-avoid rounded-2xl bg-[#FAF6EA] border border-[#1C1C18]/10 p-5 flex flex-col"
-              style={{ borderTop: "3px solid #F2B134" }}
-            >
-              <blockquote className="text-[0.95rem] text-[#1C1C18] leading-relaxed flex-1">“{t.quote}”</blockquote>
-              <p className="mt-3 text-sm font-semibold text-[#2F6B4F]">
-                {t.author} <span className="font-normal text-[#424844]">· Google review</span>
-              </p>
-            </li>
+            <ReviewCard key={t.id} quote={t.quote} author={t.author} />
           ))}
         </ul>
 

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICES, SERVICE_DETAILS, SITE_INFO } from "@/lib/content";
-import { ASSESSMENTS, DOODLE_COLORS, PROFILE_MANSI, STATS, TEAM, USPS, SERVICE_PHOTOS } from "@/lib/site-data";
+import { ASSESSMENTS, DOODLE_COLORS, STATS, TEAM, USPS, SERVICE_PHOTOS } from "@/lib/site-data";
 import { Flower, Heart, IconBubble, Leaf, Spiral, Sun } from "@/components/ui/Doodles";
 import { CountUp, CycleDiagram, HoverBlock, Photo, SectionHeading } from "@/components/ui/Visuals";
 import { ActionButton, ScrollReveal } from "@/components/ui/MotionPrimitives";
@@ -54,7 +54,7 @@ export function AboutSnippet() {
         <ScrollReveal className="md:col-span-4 flex justify-center">
           <div className="relative">
             <Spiral color={DOODLE_COLORS.violet} className="absolute -top-5 -left-5 w-12 h-12" />
-            <Photo src={PROFILE_MANSI.src} position={PROFILE_MANSI.pos} alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-white" />
+            <Photo src="/images/home-portrait-3.jpg" position="object-center" alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-white" />
             <Heart color={DOODLE_COLORS.coral} className="absolute -bottom-3 -right-3 w-12 h-12" />
           </div>
         </ScrollReveal>

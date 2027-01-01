@@ -550,6 +550,8 @@ export const VIDEO_REVIEWS: { id: string; src: string; poster?: string; caption?
 // Pictures shown when a service card opens (one or more per service).
 export const SERVICE_PHOTOS: Record<string, string[]> = {
   "individual-therapy": ["/images/Assessments/service-individual.jpeg"],
+  assessments: ["/images/illustrations/assessments.jpg"],
+  "child-adolescent": ["/images/illustrations/child-adolescent.jpg"],
   "group-therapy": ["/images/Assessments/service-group.jpeg"],
   "couples-family": ["/images/illustrations/couple.jpg", "/images/illustrations/family.jpg"],
   "trauma-grief": ["/images/illustrations/trauma-grief.jpg"],

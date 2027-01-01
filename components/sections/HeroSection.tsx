@@ -76,12 +76,12 @@ export function HeroSection() {
               <div className="relative w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full p-2 bg-[#CEE9D6] ring-2 ring-[#4C6455]/40">
                 <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-[#FAF6EA]">
                   <Image
-                    src="/images/Profile%202.jpeg"
+                    src="/images/home-portrait-3.jpg"
                     alt={`${SITE_INFO.founderName}, RCI-licensed Psychologist`}
                     fill
                     priority
                     sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 304px"
-                    className="object-cover object-[50%_28%]"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
