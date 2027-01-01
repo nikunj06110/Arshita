@@ -274,7 +274,7 @@ export function HoverBlock({
       >
         {images && images.length > 0 ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={images[0]} alt="" className="w-14 h-14 shrink-0 rounded-xl object-contain bg-white border border-[#1C1C18]/10" />
+          <img src={images[0]} alt="" className="w-16 h-16 shrink-0 rounded-xl object-cover object-center bg-[#FAF6EA] border border-[#1C1C18]/10" />
         ) : (
           <IconBubble icon={icon} color={color} size="w-11 h-11" />
         )}

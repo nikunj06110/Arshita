@@ -11,14 +11,33 @@ export const metadata: Metadata = {
   description: "Schools, workplaces and healthcare institutions we have worked with, and how to partner with us.",
 };
 
+const COLLAB_COLLAGE = [
+  { src: "/images/collab/collab-1.jpg", alt: "Dr. Mansi Sharma leading a workshop for teachers at Doon Cambridge School", pos: "object-[50%_40%]" },
+  { src: "/images/collab/collab-2.jpg", alt: "Group photo with students after a mental health session", pos: "object-center" },
+  { src: "/images/collab/collab-3.jpg", alt: "The team with school staff after a session on bullying", pos: "object-center" },
+  { src: "/images/collab/collab-7.jpg", alt: "Two speakers answering questions from students at a school seminar", pos: "object-center" },
+  { src: "/images/collab/collab-5.jpg", alt: "Speaking on stage to students at a school seminar", pos: "object-center" },
+  { src: "/images/collab/collab-6.jpg", alt: "Dr. Mansi Sharma speaking on \u201cWhat is Mental Health?\u201d at a seminar", pos: "object-[40%_center]" },
+];
+
 export default function CollaboratePage() {
   return (
     <PageShell>
       <PageHeader eyebrow="Our Work & Collaborations" title="Taking mental health beyond the consulting room" lead="Schools, workplaces, healthcare institutions, families and communities: wherever people learn, work and live." />
 
       {/* Media */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-        <Photo src="/images/collaboration.jpeg" alt="Dr. Mansi Sharma leading a workshop for teachers at Doon Cambridge School" position="object-center" className="w-full aspect-[4/3] sm:aspect-[16/10] ring-4 ring-[#DCEBDD]" />
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+        <div className="grid grid-cols-3 auto-rows-[100px] sm:auto-rows-[170px] lg:auto-rows-[210px] gap-2 sm:gap-3">
+          {COLLAB_COLLAGE.map((c) => (
+            <Photo
+              key={c.src}
+              src={c.src}
+              alt={c.alt}
+              position={c.pos}
+              className="w-full h-full"
+            />
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">

@@ -105,7 +105,7 @@ export const CONCERNS = [
 
 // ── Team ─────────────────────────────────────────────────────────────
 // Profile photos. Mansi: "Profile 2.jpeg", Arshita: "Profile 1.jpeg" (both in /public/images).
-export const PROFILE_MANSI = { src: "/images/Profile%202.jpeg", pos: "object-[50%_28%]" };
+export const PROFILE_MANSI = { src: "/images/mansi-team.jpg", pos: "object-[50%_10%]" };
 export const PROFILE_ARSHITA = { src: "/images/Profile%201.jpeg", pos: "object-[50%_38%]" };
 
 export interface TeamMember {
@@ -565,23 +565,44 @@ export const CAREER_PHOTOS = {
   internship: "/images/illustrations/internship.jpg",
 };
 
+// Dr. Mansi's areas of work on the About page.
+export const MANSI_AREAS: { label: string; icon: IconKey; image?: string }[] = [
+  { label: "Relationship & Marital Concerns", image: "/images/illustrations/couple.jpg", icon: "users" },
+  { label: "Couple & Family Counselling", image: "/images/illustrations/family.jpg", icon: "heart-handshake" },
+  { label: "Parenting & Parent-Child Relationships", image: "/images/illustrations/parent-guidance.jpg", icon: "puzzle" },
+  { label: "Anxiety, Stress & Overthinking", image: "/images/illustrations/anxiety.svg", icon: "brain" },
+  { label: "Depression & Mood-Related Concerns", image: "/images/illustrations/depression.svg", icon: "lightbulb" },
+  { label: "Personality & Emotional Regulation", image: "/images/illustrations/assessments.jpg", icon: "scale" },
+  { label: "Trauma, Grief & Loss", image: "/images/illustrations/trauma-grief.jpg", icon: "shield-check" },
+  { label: "OCD & Obsessive-Compulsive Concerns", image: "/images/illustrations/ocd.svg", icon: "repeat" },
+  { label: "Child & Adolescent Mental Health", image: "/images/illustrations/child-adolescent.jpg", icon: "eye" },
+  { label: "ADHD & Behavioural Difficulties", image: "/images/illustrations/early-intervention.jpg", icon: "target" },
+  { label: "Addiction & Dependency", image: "/images/illustrations/addiction.svg", icon: "shuffle" },
+  { label: "Anger Management", image: "/images/illustrations/anger-management.svg", icon: "flask" },
+  { label: "Self-Esteem & Self-Worth", image: "/images/illustrations/self-esteem.svg", icon: "trending-up" },
+  { label: "Interpersonal & Social Difficulties", image: "/images/Assessments/service-group.jpeg", icon: "message" },
+  { label: "Academic & Career-Related Concerns", image: "/images/illustrations/academic-career.svg", icon: "graduation" },
+  { label: "Life Transitions & Adjustment Difficulties", image: "/images/illustrations/life-transitions.svg", icon: "route" },
+  { label: "Personal Growth & Self-Discovery", image: "/images/illustrations/personal-growth.svg", icon: "compass" },
+];
+
 // Arshita's introduction on the About page.
 export const ARSHITA_NOTE = {
   quote: "Learning to meet yourself with curiosity, rather than judgement.",
   intro:
     "Hi, I'm Arshita, a Licensed Psychologist at Mental Health Matters. I believe therapy is a space where we learn to understand ourselves with greater compassion, explore our experiences without judgement, and make room for meaningful change. My approach is rooted in empathy, curiosity and evidence-based therapies.",
   areas: [
-    { label: "Anxiety, stress & overthinking", icon: "brain" },
-    { label: "Depression & low mood", icon: "heart-handshake" },
-    { label: "Relationship & family concerns", icon: "users" },
-    { label: "Grief, loss & life transitions", icon: "route" },
-    { label: "Self-esteem & self-worth", icon: "target" },
-    { label: "Emotional regulation & anger management", icon: "scale" },
-    { label: "Trauma & difficult life experiences", icon: "shield-check" },
-    { label: "Addiction & behavioural concerns", icon: "repeat" },
-    { label: "Academic pressure & career-related stress", icon: "graduation" },
-    { label: "Personal growth & self-discovery", icon: "compass" },
-    { label: "Adolescent & child mental health", icon: "puzzle" },
-    { label: "Couple & interpersonal concerns", icon: "message" },
-  ] as { label: string; icon: IconKey }[],
+    { label: "Anxiety, stress & overthinking", image: "/images/illustrations/anxiety.svg", icon: "brain" },
+    { label: "Depression & low mood", image: "/images/illustrations/depression.svg", icon: "heart-handshake" },
+    { label: "Relationship & family concerns", image: "/images/illustrations/family.jpg", icon: "users" },
+    { label: "Grief, loss & life transitions", image: "/images/illustrations/life-transitions.svg", icon: "route" },
+    { label: "Self-esteem & self-worth", image: "/images/illustrations/self-esteem.svg", icon: "target" },
+    { label: "Emotional regulation & anger management", image: "/images/illustrations/anger-management.svg", icon: "scale" },
+    { label: "Trauma & difficult life experiences", image: "/images/illustrations/trauma-grief.jpg", icon: "shield-check" },
+    { label: "Addiction & behavioural concerns", image: "/images/illustrations/addiction.svg", icon: "repeat" },
+    { label: "Academic pressure & career-related stress", image: "/images/illustrations/academic-career.svg", icon: "graduation" },
+    { label: "Personal growth & self-discovery", image: "/images/illustrations/personal-growth.svg", icon: "compass" },
+    { label: "Adolescent & child mental health", image: "/images/illustrations/child-adolescent.jpg", icon: "puzzle" },
+    { label: "Couple & interpersonal concerns", image: "/images/illustrations/couple.jpg", icon: "message" },
+  ] as { label: string; icon: IconKey; image?: string }[],
 };

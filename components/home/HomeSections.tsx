@@ -54,7 +54,7 @@ export function AboutSnippet() {
         <ScrollReveal className="md:col-span-4 flex justify-center">
           <div className="relative">
             <Spiral color={DOODLE_COLORS.violet} className="absolute -top-5 -left-5 w-12 h-12" />
-            <Photo src="/images/home-portrait-3.jpg" position="object-center" alt="Dr. Mansi Sharma, founder" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-white" />
+            <Photo src="/images/arshita-front.jpeg" position="object-[50%_80%]" alt="Arshita Sharma, RCI-licensed Psychologist" circle className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-white" />
             <Heart color={DOODLE_COLORS.coral} className="absolute -bottom-3 -right-3 w-12 h-12" />
           </div>
         </ScrollReveal>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ARSHITA_NOTE, DOODLE_COLORS, FOUNDER_NOTE, PROFILE_ARSHITA, PROFILE_MANSI, TEAM } from "@/lib/site-data";
+import { ARSHITA_NOTE, DOODLE_COLORS, FOUNDER_NOTE, MANSI_AREAS, TEAM } from "@/lib/site-data";
 import { CtaBand, PageHeader, PageShell } from "@/components/pages/PageShell";
 import { Heart, IconBubble, Sparkle, Spiral, Squiggle } from "@/components/ui/Doodles";
 import { Photo, SectionHeading } from "@/components/ui/Visuals";
@@ -23,7 +23,7 @@ export default function AboutPage() {
           <div className="md:col-span-5 flex justify-center">
             <div className="relative">
               <Spiral color={DOODLE_COLORS.violet} className="absolute -top-5 -left-5 w-14 h-14" />
-              <Photo src={PROFILE_MANSI.src} position={PROFILE_MANSI.pos} alt="Dr. Mansi Sharma" className="w-64 sm:w-72 aspect-[3/4] ring-4 ring-[#DCEBDD]" />
+              <Photo src="/images/mansi-closeup.jpg" position="object-center" alt="Dr. Mansi Sharma" className="w-64 sm:w-72 aspect-[3/4] ring-4 ring-[#DCEBDD]" />
               <Heart color={DOODLE_COLORS.coral} className="absolute -bottom-3 -right-3 w-14 h-14" />
             </div>
           </div>
@@ -45,6 +45,22 @@ export default function AboutPage() {
             )}
           </div>
         </div>
+
+        <h2 className="mt-12 text-center font-display font-bold text-xl sm:text-2xl text-[#1C1C18]">Areas I can help you with</h2>
+        <Squiggle color={DOODLE_COLORS.sun} className="mx-auto mt-2 w-24 h-4" />
+        <ul className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
+          {MANSI_AREAS.map((a, i) => (
+            <li key={a.label} className="flex items-center gap-3 rounded-2xl bg-white border border-[#1C1C18]/10 p-3">
+              {a.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={a.image} alt="" className="w-16 h-16 shrink-0 rounded-xl object-cover object-center bg-[#FAF6EA] border border-[#1C1C18]/10" />
+              ) : (
+                <IconBubble icon={a.icon} color={COLORS[i % COLORS.length]} size="w-10 h-10" />
+              )}
+              <span className="text-sm font-semibold text-[#1C1C18] leading-snug">{a.label}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Team */}
@@ -86,7 +102,7 @@ export default function AboutPage() {
           <div className="md:col-span-4 flex justify-center">
             <div className="relative">
               <Sparkle color={DOODLE_COLORS.sun} className="absolute -top-4 -right-4 w-12 h-12" />
-              <Photo src={PROFILE_ARSHITA.src} position={PROFILE_ARSHITA.pos} alt={arshita.name} circle label="" className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-[#DCEBDD]" />
+              <Photo src="/images/arshita-closeup.jpg" position="object-center" alt={arshita.name} circle label="" className="w-52 h-52 sm:w-60 sm:h-60 ring-4 ring-[#DCEBDD]" />
             </div>
           </div>
           <div className="md:col-span-8 text-center md:text-left">
@@ -103,7 +119,12 @@ export default function AboutPage() {
         <ul className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
           {ARSHITA_NOTE.areas.map((a, i) => (
             <li key={a.label} className="flex items-center gap-3 rounded-2xl bg-white border border-[#1C1C18]/10 p-3">
-              <IconBubble icon={a.icon} color={COLORS[i % COLORS.length]} size="w-10 h-10" />
+              {a.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={a.image} alt="" className="w-16 h-16 shrink-0 rounded-xl object-cover object-center bg-[#FAF6EA] border border-[#1C1C18]/10" />
+              ) : (
+                <IconBubble icon={a.icon} color={COLORS[i % COLORS.length]} size="w-10 h-10" />
+              )}
               <span className="text-sm font-semibold text-[#1C1C18] leading-snug">{a.label}</span>
             </li>
           ))}
